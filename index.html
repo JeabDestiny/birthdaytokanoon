@@ -56,7 +56,7 @@ button {
   background: #fff4df;
 }
 
-/* ภาพพื้นหลังเต็มหน้าจอ */
+/* ภาพพื้นหลังหลัก */
 
 .home-picture {
   position: absolute;
@@ -324,15 +324,17 @@ button {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
+    background: #fff4df;
   }
 
-  /* ครอปภาพให้เต็มพื้นที่มือถือ ไม่มีช่องว่าง */
+  /* ซูมภาพออกประมาณ 20% */
 
   .home-picture {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
+    transform: scale(0.8);
   }
 
   .home-content {
