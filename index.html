@@ -31,10 +31,6 @@ button {
   cursor: pointer;
 }
 
-/* =========================
-   หน้าแรก
-========================= */
-
 .page {
   display: none;
   min-height: 100vh;
@@ -44,6 +40,8 @@ button {
 .page.active {
   display: flex;
 }
+
+/* หน้าแรก */
 
 #home {
   position: relative;
@@ -56,8 +54,6 @@ button {
   background: #fff4df;
 }
 
-/* ภาพพื้นหลังหลัก */
-
 .home-picture {
   position: absolute;
   inset: 0;
@@ -67,8 +63,6 @@ button {
   object-position: center center;
   z-index: 1;
 }
-
-/* เนื้อหาด้านล่าง */
 
 .home-content {
   position: absolute;
@@ -90,9 +84,7 @@ button {
   color: #80552f;
 }
 
-/* =========================
-   ปุ่มหลัก
-========================= */
+/* ปุ่มหลัก */
 
 .main-button {
   border: none;
@@ -115,9 +107,13 @@ button {
   box-shadow: 0 2px 0 #d89b36;
 }
 
-/* =========================
-   Popup
-========================= */
+.main-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Popup */
 
 .modal {
   display: none;
@@ -192,9 +188,7 @@ button {
   margin: 12px 0 22px;
 }
 
-/* =========================
-   การ์ดอวยพร
-========================= */
+/* การ์ดอวยพร */
 
 #wish-form {
   display: flex;
@@ -275,9 +269,7 @@ button {
   padding: 10px;
 }
 
-/* =========================
-   หน้าขอบคุณ
-========================= */
+/* หน้าขอบคุณ */
 
 #thanks {
   align-items: center;
@@ -314,20 +306,15 @@ button {
   overflow-wrap: anywhere;
 }
 
-/* =========================
-   มือถือ
-========================= */
+/* มือถือ */
 
 @media (max-width: 600px) {
-
   #home {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
     background: #fff4df;
   }
-
-  /* ซูมภาพออกประมาณ 20% */
 
   .home-picture {
     width: 100%;
@@ -410,9 +397,7 @@ button {
 
 <body>
 
-<!-- =========================
-     หน้าแรก
-========================= -->
+<!-- หน้าแรก -->
 
 <section id="home" class="page active">
 
@@ -423,24 +408,16 @@ button {
   >
 
   <div class="home-content">
-
     <p>มีคำอวยพรน่ารัก ๆ อยากฝากถึงขนุนไหม? 💖</p>
 
-    <button
-      class="main-button"
-      onclick="openCard()"
-    >
+    <button class="main-button" onclick="openCard()">
       มาอวยพรขนุนกันเถอะ
     </button>
-
   </div>
 
 </section>
 
-
-<!-- =========================
-     Popup การ์ดอวยพร
-========================= -->
+<!-- Popup การ์ดอวยพร -->
 
 <section id="card-page" class="modal">
 
@@ -483,13 +460,14 @@ button {
           class="name-input"
           type="text"
           placeholder="ใส่ชื่อคนน่ารัก"
-          maxlength="50"
+          maxlength="40"
           required
         >
 
       </div>
 
       <button
+        id="send-button"
         class="main-button send-button"
         type="submit"
       >
@@ -498,10 +476,7 @@ button {
 
     </form>
 
-    <button
-      class="back-button"
-      onclick="closeCard()"
-    >
+    <button class="back-button" onclick="closeCard()">
       กลับหน้าแรก
     </button>
 
@@ -509,10 +484,7 @@ button {
 
 </section>
 
-
-<!-- =========================
-     หน้าขอบคุณ
-========================= -->
+<!-- หน้าขอบคุณ -->
 
 <section id="thanks" class="page">
 
@@ -522,10 +494,7 @@ button {
 
     <h1>ขอบคุณที่อวยพรขนุนน้า 💖</h1>
 
-    <p
-      id="thanks-message"
-      class="thanks-message"
-    ></p>
+    <p id="thanks-message" class="thanks-message"></p>
 
     <button
       class="main-button"
@@ -538,14 +507,38 @@ button {
 
 </section>
 
+<!-- Firebase และ JavaScript -->
 
-<!-- =========================
-     JavaScript
-========================= -->
+<script type="module">
 
-<script>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-// เปิด Popup
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* ตั้งค่า Firebase */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCJdgHgCMPdyGGGmK3c0EMRhrs2FZgE52s",
+  authDomain: "birthdaytokanoon.firebaseapp.com",
+  projectId: "birthdaytokanoon",
+  storageBucket: "birthdaytokanoon.firebasestorage.app",
+  messagingSenderId: "184234159164",
+  appId: "1:184234159164:web:651c4760e37cdc66c52739",
+  measurementId: "G-6ED93XSRVB"
+};
+
+/* เริ่มต้น Firebase */
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* เปิด Popup */
+
 function openCard() {
   document
     .getElementById("card-page")
@@ -554,7 +547,10 @@ function openCard() {
   document.body.style.overflow = "hidden";
 }
 
-// ปิด Popup
+window.openCard = openCard;
+
+/* ปิด Popup */
+
 function closeCard() {
   document
     .getElementById("card-page")
@@ -563,7 +559,10 @@ function closeCard() {
   document.body.style.overflow = "";
 }
 
-// เปลี่ยนหน้า
+window.closeCard = closeCard;
+
+/* เปลี่ยนหน้า */
+
 function showPage(pageId) {
 
   closeCard();
@@ -584,7 +583,10 @@ function showPage(pageId) {
   });
 }
 
-// คลิกพื้นหลัง Popup เพื่อปิด
+window.showPage = showPage;
+
+/* คลิกพื้นหลัง Popup เพื่อปิด */
+
 document
   .getElementById("card-page")
   .addEventListener("click", function(event) {
@@ -595,7 +597,8 @@ document
 
   });
 
-// กด Escape เพื่อปิด Popup
+/* กด Escape เพื่อปิด Popup */
+
 document.addEventListener("keydown", function(event) {
 
   if (event.key === "Escape") {
@@ -604,7 +607,8 @@ document.addEventListener("keydown", function(event) {
 
 });
 
-// ข้อความขอบคุณทั้ง 4 แบบ
+/* ข้อความขอบคุณทั้ง 4 แบบ */
+
 const thankYouMessages = [
 
   "ขนุนขอให้ [ชื่อผู้ส่ง] ได้รับพรนั้นกลับไปด้วยนะงับ ขอให้มีความสุขงับ 💖",
@@ -617,7 +621,8 @@ const thankYouMessages = [
 
 ];
 
-// สุ่มข้อความขอบคุณ 1 ใน 4 แบบ
+/* สุ่มข้อความขอบคุณ */
+
 function getRandomThankYouMessage(sender) {
 
   const randomIndex = Math.floor(
@@ -629,12 +634,17 @@ function getRandomThankYouMessage(sender) {
 
 }
 
-// ส่งคำอวยพร
+/* ส่งคำอวยพรและบันทึกลง Firebase */
+
+let isSubmitting = false;
+
 document
   .getElementById("wish-form")
-  .addEventListener("submit", function(event) {
+  .addEventListener("submit", async function(event) {
 
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     const sender = document
       .getElementById("sender")
@@ -646,21 +656,61 @@ document
       .value
       .trim();
 
+    const sendButton = document.getElementById("send-button");
+
     if (!sender || !wish) {
       alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า 💖");
       return;
     }
 
-    // สุ่มและแสดงข้อความขอบคุณ
-    document
-      .getElementById("thanks-message")
-      .textContent = getRandomThankYouMessage(sender);
+    if (sender.length > 40 || wish.length > 1000) {
+      alert("ข้อความยาวเกินไปน้า 💖");
+      return;
+    }
 
-    // ไปหน้าขอบคุณ
-    showPage("thanks");
+    isSubmitting = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "กำลังส่งคำอวยพร... 💖";
 
-    // ล้างแบบฟอร์ม
-    document.getElementById("wish-form").reset();
+    try {
+
+      /* บันทึกข้อมูลลง Firestore */
+
+      await addDoc(collection(db, "wishes"), {
+        sender: sender,
+        message: wish,
+        createdAt: serverTimestamp()
+      });
+
+      /* สุ่มข้อความขอบคุณเมื่อบันทึกสำเร็จ */
+
+      document
+        .getElementById("thanks-message")
+        .textContent = getRandomThankYouMessage(sender);
+
+      /* ไปหน้าขอบคุณ */
+
+      showPage("thanks");
+
+      /* ล้างแบบฟอร์ม */
+
+      document.getElementById("wish-form").reset();
+
+    } catch (error) {
+
+      console.error("Firebase error:", error);
+
+      alert(
+        "ส่งคำอวยพรไม่สำเร็จงับ 😿\nลองใหม่อีกครั้งนะ"
+      );
+
+    } finally {
+
+      isSubmitting = false;
+      sendButton.disabled = false;
+      sendButton.textContent = "ส่งคำอวยพรมาเยย 💌";
+
+    }
 
   });
 
