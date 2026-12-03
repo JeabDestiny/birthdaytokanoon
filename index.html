@@ -802,11 +802,25 @@ const birthdayMusic = document.getElementById("birthday-music");
 
 birthdayMusic.volume = 0.5;
 
-// ลองเริ่มเล่นอัตโนมัติ
-// เบราว์เซอร์บางตัวอาจรอให้ผู้เข้าชมแตะหรือกดหน้าเว็บก่อน
+/*
+  ลองเล่นเพลงอัตโนมัติก่อน
+  ถ้าเบราว์เซอร์บล็อก ให้รอการแตะหรือคลิกครั้งแรก
+  เมื่อเพลงเล่นสำเร็จ จะถอดตัวดักคลิกออก
+*/
+
+function startBirthdayMusic() {
+  birthdayMusic.play()
+    .then(() => {
+      document.removeEventListener("pointerdown", startBirthdayMusic);
+    })
+    .catch(error => {
+      console.log("Music playback failed:", error);
+    });
+}
 
 birthdayMusic.play().catch(error => {
   console.log("Browser blocked autoplay:", error);
+  document.addEventListener("pointerdown", startBirthdayMusic);
 });
 
 /* ตั้งค่า Firebase */
