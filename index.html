@@ -540,7 +540,7 @@ button { cursor: pointer; }
     <p class="secret-description">มีบางอย่างซ่อนอยู่ในนี้นะงับ 💖<br>ใส่รหัสเพื่อเปิดดูคำอวยพรทั้งหมด</p>
 
     <form id="secret-form">
-      <input id="secret-password" class="secret-input" type="password" placeholder="ใส่รหัสลับ" autocomplete="current-password" required>
+      <input id="secret-password" class="secret-input" type="password" placeholder="ใส่รหัสลับ" autocomplete="off" required>
       <p id="secret-error" class="secret-error"></p>
       <button id="secret-submit" class="main-button" type="submit" style="width:100%;margin-top:12px">เปิดจดหมาย 💖</button>
     </form>
@@ -589,12 +589,6 @@ import {
   orderBy
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
 /* เพลง */
 const birthdayMusic = document.getElementById("birthday-music");
 birthdayMusic.volume = 0.5;
@@ -610,9 +604,10 @@ birthdayMusic.play().catch(error => {
   document.addEventListener("pointerdown", startBirthdayMusic);
 });
 
-/* Firebase configuration */
+/* Firebase configuration
+   ใช้ Firestore อย่างเดียว ไม่ใช้ Firebase Authentication */
 const firebaseConfig = {
-  apiKey: "ใส่_API_KEY_ใหม่ตรงนี้",
+  apiKey: "AIzaSyCJdgHgCMPdyGGGmK3c0EMRhrs2FZgE52s",
   authDomain: "birthdaytokanoon.firebaseapp.com",
   projectId: "birthdaytokanoon",
   storageBucket: "birthdaytokanoon.firebasestorage.app",
@@ -621,11 +616,12 @@ const firebaseConfig = {
   measurementId: "G-6ED93XSRVB"
 };
 
+/* ตั้งค่า Firebase */
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const auth = getAuth(app);
 
-const OWNER_EMAIL = "kanthongplengsri@gmail.com";
+/* รหัสเข้าคลังคำอวยพร */
+const ARCHIVE_PASSWORD = "Luvnxxn2012";
 
 let allWishes = [];
 let currentPage = 1;
@@ -700,7 +696,7 @@ function getRandomThankYouMessage(sender) {
   return thankYouMessages[index].replaceAll("[ชื่อผู้ส่ง]", sender);
 }
 
-/* ส่งคำอวยพร */
+/* ส่งคำอวยพรลง Firestore */
 let isSubmitting = false;
 
 document.getElementById("wish-form").addEventListener("submit", async event => {
@@ -747,21 +743,18 @@ function getFriendlyFirebaseError(error) {
   const code = error?.code || "";
 
   if (code.includes("api-key-not-valid")) {
-    return "API Key ไม่ถูกต้อง กรุณาตรวจสอบ Firebase Config";
+    return "API Key ใช้งานไม่ได้ กรุณาตรวจสอบ API Key ใน Firebase Config";
   }
   if (code.includes("permission-denied")) {
-    return "ไม่มีสิทธิ์บันทึกข้อมูล กรุณาตรวจสอบ Firestore Rules";
+    return "Firestore Rules ยังไม่อนุญาตให้บันทึกหรืออ่านข้อมูล";
   }
   if (code.includes("network-request-failed")) {
     return "เชื่อมต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้งนะ";
   }
-  if (code.includes("unauthorized-domain")) {
-    return "เว็บไซต์นี้ยังไม่ได้รับอนุญาตใน Firebase Authentication";
-  }
-  return "ลองใหม่อีกครั้งนะงับ";
+  return error?.message || "ลองใหม่อีกครั้งนะงับ";
 }
 
-/* ล็อกอินเข้าคลัง */
+/* ตรวจรหัสเข้าคลังแบบง่าย ไม่ใช้ Firebase Authentication */
 let isLoggingIn = false;
 
 document.getElementById("secret-form").addEventListener("submit", async event => {
@@ -774,43 +767,27 @@ document.getElementById("secret-form").addEventListener("submit", async event =>
 
   if (!password) return;
 
+  errorMessage.textContent = "";
+
+  if (password !== ARCHIVE_PASSWORD) {
+    errorMessage.textContent = "รหัสไม่ถูกต้อง ลองอีกครั้งนะงับ 💖";
+    document.getElementById("secret-password").select();
+    return;
+  }
+
   isLoggingIn = true;
   submitButton.disabled = true;
   submitButton.textContent = "กำลังเปิดจดหมาย...";
-  errorMessage.textContent = "";
 
   try {
-    await signInWithEmailAndPassword(auth, OWNER_EMAIL, password);
-
     closeSecret();
+
     document.getElementById("home").classList.remove("active");
     document.getElementById("thanks").classList.remove("active");
     document.getElementById("wish-library").classList.add("active");
 
     window.scrollTo({ top: 0 });
     await loadWishes();
-  } catch (error) {
-    console.error("Login error:", error);
-
-    const code = error?.code || "";
-
-    if (code.includes("api-key-not-valid")) {
-      errorMessage.textContent = "API Key มีปัญหา กรุณาตรวจสอบคีย์ใน Firebase Config";
-    } else if (
-      code === "auth/invalid-credential" ||
-      code === "auth/wrong-password" ||
-      code === "auth/user-not-found"
-    ) {
-      errorMessage.textContent = "รหัสไม่ถูกต้อง ลองอีกครั้งนะงับ 💖";
-    } else if (code === "auth/too-many-requests") {
-      errorMessage.textContent = "ลองผิดหลายครั้งเกินไป รอสักครู่นะงับ";
-    } else if (code === "auth/unauthorized-domain") {
-      errorMessage.textContent = "เว็บไซต์ยังไม่ได้รับอนุญาตใน Firebase";
-    } else if (code === "auth/network-request-failed") {
-      errorMessage.textContent = "อินเทอร์เน็ตมีปัญหา ลองใหม่อีกครั้งนะงับ";
-    } else {
-      errorMessage.textContent = "เข้าสู่ระบบไม่สำเร็จ ลองใหม่อีกครั้งนะงับ";
-    }
   } finally {
     isLoggingIn = false;
     submitButton.disabled = false;
@@ -830,7 +807,7 @@ function formatDate(timestamp) {
   });
 }
 
-/* โหลดข้อมูล */
+/* โหลดข้อมูลจาก Firestore */
 async function loadWishes() {
   const grid = document.getElementById("wish-grid");
   const count = document.getElementById("wish-count");
@@ -841,10 +818,6 @@ async function loadWishes() {
   count.textContent = "กำลังโหลด...";
 
   try {
-    if (!auth.currentUser || auth.currentUser.email !== OWNER_EMAIL) {
-      throw new Error("ไม่มีสิทธิ์เข้าถึงคลังคำอวยพร");
-    }
-
     const wishesQuery = query(
       collection(db, "wishes"),
       orderBy("createdAt", "desc")
@@ -859,17 +832,18 @@ async function loadWishes() {
   } catch (error) {
     console.error("Load wishes error:", error);
     count.textContent = "โหลดข้อมูลไม่สำเร็จ";
+
     grid.innerHTML = `
       <div class="library-empty">
         ไม่สามารถโหลดคำอวยพรได้งับ 😿<br>
-        กรุณาตรวจสอบการเข้าสู่ระบบและ Firestore Rules
+        ${getFriendlyFirebaseError(error)}
       </div>
     `;
   }
 }
 window.loadWishes = loadWishes;
 
-/* แสดงการ์ด */
+/* แสดงการ์ด 9 ใบต่อหน้า */
 function renderWishes() {
   const grid = document.getElementById("wish-grid");
   const pagination = document.getElementById("pagination");
@@ -942,25 +916,18 @@ function renderWishes() {
 }
 
 /* ออกจากคลัง */
-async function logoutLibrary() {
-  try {
-    await signOut(auth);
+function logoutLibrary() {
+  document.getElementById("wish-library").classList.remove("active");
+  document.getElementById("home").classList.add("active");
 
-    document.getElementById("wish-library").classList.remove("active");
-    document.getElementById("home").classList.add("active");
+  allWishes = [];
+  currentPage = 1;
 
-    allWishes = [];
-    currentPage = 1;
+  document.getElementById("wish-grid").innerHTML = "";
+  document.getElementById("wish-count").textContent = "";
+  document.getElementById("pagination").innerHTML = "";
 
-    document.getElementById("wish-grid").innerHTML = "";
-    document.getElementById("wish-count").textContent = "";
-    document.getElementById("pagination").innerHTML = "";
-
-    window.scrollTo({ top: 0 });
-  } catch (error) {
-    console.error("Logout error:", error);
-    alert("ออกจากระบบไม่สำเร็จงับ");
-  }
+  window.scrollTo({ top: 0 });
 }
 window.logoutLibrary = logoutLibrary;
 </script>
