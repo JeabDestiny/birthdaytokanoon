@@ -5,11 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fff4df">
-<title>Happy Birthday To Kanoon 🐥</title>
+<title>Happy Birthday To Kanoon 💖</title>
 
 <style>
 * {
   box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
 }
 
 body {
@@ -46,6 +50,8 @@ button {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: #fff4df;
 }
 
@@ -55,7 +61,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
 }
 
 .home-content {
@@ -69,6 +75,7 @@ button {
     transparent,
     rgba(255, 248, 233, 0.95)
   );
+  z-index: 1;
 }
 
 .home-content p {
@@ -131,10 +138,14 @@ button {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 24px 20px 30px;
-  border: 2px solid #f5d58e;
+  border: 2px solid #efd49d;
   border-radius: 28px;
-  background: #fffaf0;
-  box-shadow: 0 15px 50px #80552f44;
+  background:
+    radial-gradient(circle at 10% 15%, #fff0ce 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 35%, #f8e2b8 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 85%, #fff0ce 0 4px, transparent 5px),
+    linear-gradient(145deg, #fff3dc, #f9e8c9);
+  box-shadow: 0 15px 50px #80552f33;
   animation: popupIn 0.3s ease;
 }
 
@@ -303,9 +314,17 @@ button {
 
 @media (max-width: 600px) {
 
+  #home {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #fff4df;
+  }
+
   .home-picture {
-    object-fit: cover;
-    object-position: center;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
   }
 
   .home-content {
@@ -395,13 +414,13 @@ button {
 
   <div class="home-content">
 
-    <p>มีคำอวยพรน่ารัก ๆ อยากฝากถึงขนุนไหม?</p>
+    <p>มีคำอวยพรน่ารัก ๆ อยากฝากถึงขนุนไหม? 💖</p>
 
     <button
       class="main-button"
       onclick="openCard()"
     >
-      มาอวยพรขนุนกันเถอะ 🐥
+      มาอวยพรขนุนกันเถอะ
     </button>
 
   </div>
@@ -426,7 +445,7 @@ button {
     </button>
 
     <h1 class="popup-title">
-      คำอวยพรถึงขนุน 💛
+      คำอวยพรถึงขนุน 💖
     </h1>
 
     <form id="wish-form">
@@ -491,7 +510,7 @@ button {
 
     <div class="chick">🐥</div>
 
-    <h1>ขอบคุณที่อวยพรขนุนน้า 💛</h1>
+    <h1>ขอบคุณที่อวยพรขนุนน้า 💖</h1>
 
     <p
       id="thanks-message"
@@ -593,7 +612,7 @@ document
       .trim();
 
     if (!sender || !wish) {
-      alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า");
+      alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า 💖");
       return;
     }
 
@@ -601,7 +620,7 @@ document
     document
       .getElementById("thanks-message")
       .textContent =
-      `ขนุนขอให้ ${sender} ได้รับพรกลับไปด้วยหละ ขอให้มีความสุขงับ 🐥`;
+      `ขนุนขอให้ ${sender} ได้รับพรกลับไปด้วยหละ ขอให้มีความสุขงับ 💖`;
 
     // ไปหน้าขอบคุณ
     showPage("thanks");
