@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday To Kanoon 🐥</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Tahoma", sans-serif;
+      background: #fff8e9;
+      color: #80552f;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    /* หน้าแรก */
+
+    #home {
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      background: #fff4d8;
+      overflow: hidden;
+    }
+
+    .home-picture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .home-content {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+      padding: 30px 20px 35px;
+      text-align: center;
+      width: 100%;
+      background: linear-gradient(
+        transparent,
+        rgba(255, 248, 233, 0.9)
+      );
+    }
+
+    .home-content p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    /* ปุ่ม */
+
+    .main-button {
+      border: 0;
+      border-radius: 50px;
+      padding: 15px 30px;
+      background: #f5bd4c;
+      color: #70451f;
+      font-weight: bold;
+      font-size: 17px;
+      box-shadow: 0 5px 0 #d89b36;
+      transition: transform 0.2s;
+    }
+
+    .main-button:hover {
+      transform: translateY(-3px);
+    }
+
+    .main-button:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #d89b36;
+    }
+
+    /* หน้าการ์ด */
+
+    #card-page {
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px 50px;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 25px;
+      margin: 0 0 25px;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 430px);
+      aspect-ratio: 2 / 3;
+      background-image: url("card%20bd.png");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .wish-input {
+      position: absolute;
+      left: 12%;
+      top: 29%;
+      width: 76%;
+      height: 47%;
+      border: 0;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: #80552f;
+      font-size: 17px;
+      line-height: 1.7;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .wish-input::placeholder {
+      color: #b79b7d;
+    }
+
+    .name-section {
+      width: min(100%, 430px);
+      margin-top: 22px;
+    }
+
+    .name-section label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .name-input {
+      width: 100%;
+      border: 2px solid #f0d5a0;
+      border-radius: 15px;
+      padding: 14px 16px;
+      background: #fffdf7;
+      outline: none;
+      color: #80552f;
+    }
+
+    .name-input:focus {
+      border-color: #e8b64c;
+    }
+
+    .send-button {
+      margin-top: 22px;
+      width: min(100%, 430px);
+    }
+
+    .back-button {
+      margin-top: 25px;
+      border: 0;
+      background: transparent;
+      color: #a17b4d;
+      text-decoration: underline;
+    }
+
+    /* หน้าขอบคุณ */
+
+    #thanks {
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top, #fff0bd, transparent 60%),
+        #fff8e9;
+    }
+
+    .thanks-box {
+      width: min(100%, 480px);
+      padding: 40px 25px;
+      border: 3px solid #f5d58e;
+      border-radius: 30px;
+      background: #fffdf7;
+      box-shadow: 0 10px 30px #e8c77b55;
+    }
+
+    .chick {
+      font-size: 70px;
+      margin-bottom: 10px;
+    }
+
+    .thanks-box h1 {
+      font-size: 27px;
+      margin: 10px 0 20px;
+    }
+
+    .thanks-message {
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 600px) {
+      .home-picture {
+        object-position: center;
+      }
+
+      .home-content p {
+        font-size: 16px;
+      }
+
+      .wish-input {
+        font-size: 14px;
+      }
+
+      .page-title {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- หน้าแรก -->
+  <section id="home" class="page active">
+    <img
+      class="home-picture"
+      src="bg%20bd.png"
+      alt="Happy Birthday To Kanoon"
+    >
+
+    <div class="home-content">
+      <p>มีคำอวยพรน่ารัก ๆ อยากฝากถึงขนุนไหม?</p>
+
+      <button class="main-button" onclick="openCard()">
+        มาอวยพรขนุนกันเถอะ 🐥
+      </button>
+    </div>
+  </section>
+
+  <!-- หน้าการ์ด -->
+  <section id="card-page" class="page">
+    <h1 class="page-title">คำอวยพรถึงขนุน 💛</h1>
+
+    <form id="wish-form">
+      <div class="card">
+        <textarea
+          id="wish"
+          class="wish-input"
+          placeholder="เขียนบางอย่างที่น่ารักสิ"
+          maxlength="1000"
+          required
+        ></textarea>
+      </div>
+
+      <div class="name-section">
+        <label for="sender">คำอวยพรจาก</label>
+
+        <input
+          id="sender"
+          class="name-input"
+          type="text"
+          placeholder="ใส่ชื่อคนน่ารัก"
+          maxlength="50"
+          required
+        >
+      </div>
+
+      <button class="main-button send-button" type="submit">
+        ส่งคำอวยพรมาเยย 💌
+      </button>
+    </form>
+
+    <button class="back-button" onclick="showPage('home')">
+      กลับหน้าแรก
+    </button>
+  </section>
+
+  <!-- หน้าขอบคุณ -->
+  <section id="thanks" class="page">
+    <div class="thanks-box">
+      <div class="chick">🐥</div>
+
+      <h1>ขอบคุณที่อวยพรขนุนน้า 💛</h1>
+
+      <p id="thanks-message" class="thanks-message"></p>
+
+      <button
+        class="main-button"
+        onclick="showPage('home')"
+      >
+        กลับสู่งานวันเกิด
+      </button>
+    </div>
+  </section>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document.getElementById(pageId).classList.add("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function openCard() {
+      showPage("card-page");
+    }
+
+    document
+      .getElementById("wish-form")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const sender = document
+          .getElementById("sender")
+          .value
+          .trim();
+
+        const wish = document
+          .getElementById("wish")
+          .value
+          .trim();
+
+        if (!sender || !wish) {
+          alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า");
+          return;
+        }
+
+        document.getElementById("thanks-message").textContent =
+          `ขนุนขอให้ ${sender} ได้รับพรกลับไปด้วยหละ ขอให้มีความสุขงับ 🐥`;
+
+        showPage("thanks");
+      });
+  </script>
+
+</body>
+</html>
