@@ -8,13 +8,9 @@
 <title>Happy Birthday To Kanoon 💖</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  min-height: 100%;
-}
+html { min-height: 100%; }
 
 body {
   margin: 0;
@@ -23,13 +19,8 @@ body {
   color: #80552f;
 }
 
-button, input, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
 
 .page {
   display: none;
@@ -37,9 +28,7 @@ button {
   min-height: 100dvh;
 }
 
-.page.active {
-  display: flex;
-}
+.page.active { display: flex; }
 
 /* หน้าแรก */
 
@@ -84,8 +73,6 @@ button {
   color: #80552f;
 }
 
-/* หัวใจปุ่มลับ */
-
 .secret-heart {
   display: inline;
   padding: 0;
@@ -96,9 +83,7 @@ button {
   transition: transform 0.2s;
 }
 
-.secret-heart:hover {
-  transform: scale(1.25);
-}
+.secret-heart:hover { transform: scale(1.25); }
 
 /* ปุ่มหลัก */
 
@@ -114,9 +99,7 @@ button {
   transition: 0.2s;
 }
 
-.main-button:hover {
-  transform: translateY(-3px);
-}
+.main-button:hover { transform: translateY(-3px); }
 
 .main-button:active {
   transform: translateY(2px);
@@ -144,9 +127,7 @@ button {
   -webkit-backdrop-filter: blur(3px);
 }
 
-.modal.open {
-  display: flex;
-}
+.modal.open { display: flex; }
 
 .popup-box {
   position: relative;
@@ -168,14 +149,8 @@ button {
 }
 
 @keyframes popupIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .close-popup {
@@ -193,9 +168,7 @@ button {
   font-size: 26px;
 }
 
-.close-popup:hover {
-  background: #ffe4a5;
-}
+.close-popup:hover { background: #ffe4a5; }
 
 .popup-title {
   clear: both;
@@ -240,9 +213,7 @@ button {
   padding: 12px;
 }
 
-.wish-input::placeholder {
-  color: #b79b7d;
-}
+.wish-input::placeholder { color: #b79b7d; }
 
 .name-section {
   width: min(100%, 480px);
@@ -266,9 +237,7 @@ button {
   color: #80552f;
 }
 
-.name-input:focus {
-  border-color: #e8b64c;
-}
+.name-input:focus { border-color: #e8b64c; }
 
 .send-button {
   width: min(100%, 480px);
@@ -306,10 +275,7 @@ button {
   box-shadow: 0 10px 30px #e8c77b55;
 }
 
-.chick {
-  font-size: 75px;
-  margin-bottom: 10px;
-}
+.chick { font-size: 75px; margin-bottom: 10px; }
 
 .thanks-box h1 {
   font-size: 27px;
@@ -329,10 +295,7 @@ button {
   text-align: center;
 }
 
-.secret-icon {
-  font-size: 55px;
-  margin: 5px 0 12px;
-}
+.secret-icon { font-size: 55px; margin: 5px 0 12px; }
 
 .secret-description {
   line-height: 1.7;
@@ -352,9 +315,7 @@ button {
   letter-spacing: 2px;
 }
 
-.secret-input:focus {
-  border-color: #e8b64c;
-}
+.secret-input:focus { border-color: #e8b64c; }
 
 .secret-error {
   min-height: 22px;
@@ -376,9 +337,7 @@ button {
     #fff8e9;
 }
 
-#wish-library.active {
-  display: flex;
-}
+#wish-library.active { display: flex; }
 
 .library-header {
   width: min(100%, 1100px);
@@ -428,11 +387,7 @@ button {
   margin: 0 auto;
 }
 
-.saved-wish {
-  min-width: 0;
-}
-
-/* การ์ดในคลัง */
+.saved-wish { min-width: 0; }
 
 .saved-card {
   position: relative;
@@ -443,8 +398,6 @@ button {
   background-repeat: no-repeat;
   overflow: hidden;
 }
-
-/* แก้ตำแหน่งข้อความให้เริ่มจากด้านบนเหมือนการ์ดจริง */
 
 .saved-message {
   position: absolute;
@@ -541,22 +494,15 @@ button {
     transform: scale(0.8);
   }
 
-  .home-content {
-    padding: 55px 15px 28px;
-  }
-
-  .home-content p {
-    font-size: 15px;
-  }
+  .home-content { padding: 55px 15px 28px; }
+  .home-content p { font-size: 15px; }
 
   .main-button {
     font-size: 15px;
     padding: 14px 24px;
   }
 
-  .modal {
-    padding: 8px;
-  }
+  .modal { padding: 8px; }
 
   .popup-box {
     width: 100%;
@@ -571,51 +517,31 @@ button {
     margin: 8px 0 17px;
   }
 
-  .card {
-    width: min(100%, 430px);
-  }
+  .card { width: min(100%, 430px); }
 
   .wish-input {
     font-size: 15px;
     padding: 8px;
   }
 
-  .name-section {
-    margin-top: 16px;
-  }
+  .name-section { margin-top: 16px; }
 
-  .name-section label {
-    font-size: 16px;
-  }
+  .name-section label { font-size: 16px; }
 
   .name-input {
     padding: 13px;
     font-size: 16px;
   }
 
-  .send-button {
-    margin-top: 18px;
-  }
+  .send-button { margin-top: 18px; }
 
-  .thanks-box {
-    padding: 30px 20px;
-  }
+  .thanks-box { padding: 30px 20px; }
+  .thanks-box h1 { font-size: 23px; }
+  .thanks-message { font-size: 16px; }
 
-  .thanks-box h1 {
-    font-size: 23px;
-  }
+  #wish-library { padding: 20px 13px 35px; }
 
-  .thanks-message {
-    font-size: 16px;
-  }
-
-  #wish-library {
-    padding: 20px 13px 35px;
-  }
-
-  .library-header h1 {
-    font-size: 23px;
-  }
+  .library-header h1 { font-size: 23px; }
 
   .wish-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -627,26 +553,17 @@ button {
     padding: 4px;
   }
 
-  .saved-sender {
-    font-size: 13px;
-  }
+  .saved-sender { font-size: 13px; }
+  .saved-date { font-size: 10px; }
 
-  .saved-date {
-    font-size: 10px;
-  }
-
-  .pagination {
-    gap: 8px;
-  }
+  .pagination { gap: 8px; }
 
   .pagination button {
     padding: 9px 12px;
     font-size: 12px;
   }
 
-  .pagination span {
-    font-size: 13px;
-  }
+  .pagination span { font-size: 13px; }
 }
 
 @media (max-width: 350px) {
@@ -655,18 +572,19 @@ button {
     padding: 3px;
   }
 
-  .saved-sender {
-    font-size: 11px;
-  }
-
-  .saved-date {
-    font-size: 9px;
-  }
+  .saved-sender { font-size: 11px; }
+  .saved-date { font-size: 9px; }
 }
 </style>
 </head>
 
 <body>
+
+<!-- เพลงวันเกิด เล่นวนซ้ำ เสียง 50% -->
+
+<audio id="birthday-music" autoplay loop preload="auto">
+  <source src="birthday-music.mp3" type="audio/mpeg">
+</audio>
 
 <!-- หน้าแรก -->
 
@@ -704,17 +622,11 @@ button {
 
   <div class="popup-box">
 
-    <button
-      class="close-popup"
-      onclick="closeCard()"
-      aria-label="ปิด"
-    >
+    <button class="close-popup" onclick="closeCard()" aria-label="ปิด">
       ×
     </button>
 
-    <h1 class="popup-title">
-      คำอวยพรถึงขนุน 💖
-    </h1>
+    <h1 class="popup-title">คำอวยพรถึงขนุน 💖</h1>
 
     <form id="wish-form">
 
@@ -732,9 +644,7 @@ button {
 
       <div class="name-section">
 
-        <label for="sender">
-          คำอวยพรจาก
-        </label>
+        <label for="sender">คำอวยพรจาก</label>
 
         <input
           id="sender"
@@ -747,11 +657,7 @@ button {
 
       </div>
 
-      <button
-        id="send-button"
-        class="main-button send-button"
-        type="submit"
-      >
+      <button id="send-button" class="main-button send-button" type="submit">
         ส่งคำอวยพรมาเยย 💌
       </button>
 
@@ -771,19 +677,13 @@ button {
 
   <div class="popup-box secret-box">
 
-    <button
-      class="close-popup"
-      onclick="closeSecret()"
-      aria-label="ปิด"
-    >
+    <button class="close-popup" onclick="closeSecret()" aria-label="ปิด">
       ×
     </button>
 
     <div class="secret-icon">💌</div>
 
-    <h1 class="popup-title">
-      จดหมายลับของขนุน
-    </h1>
+    <h1 class="popup-title">จดหมายลับของขนุน</h1>
 
     <p class="secret-description">
       มีบางอย่างซ่อนอยู่ในนี้นะงับ 💖<br>
@@ -830,10 +730,7 @@ button {
 
     <p id="thanks-message" class="thanks-message"></p>
 
-    <button
-      class="main-button"
-      onclick="showPage('home')"
-    >
+    <button class="main-button" onclick="showPage('home')">
       กลับสู่งานวันเกิด
     </button>
 
@@ -857,17 +754,11 @@ button {
 
     <div class="library-actions">
 
-      <button
-        class="library-button secondary"
-        onclick="loadWishes()"
-      >
+      <button class="library-button secondary" onclick="loadWishes()">
         โหลดใหม่
       </button>
 
-      <button
-        class="library-button"
-        onclick="logoutLibrary()"
-      >
+      <button class="library-button" onclick="logoutLibrary()">
         ออกจากคลังคำอวยพร
       </button>
 
@@ -876,18 +767,14 @@ button {
   </header>
 
   <div id="wish-grid" class="wish-grid">
-
     <div class="library-status">
       กำลังโหลดคำอวยพรน่ารัก ๆ 💖
     </div>
-
   </div>
 
   <div id="pagination" class="pagination"></div>
 
 </section>
-
-<!-- Firebase และ JavaScript -->
 
 <script type="module">
 
@@ -909,10 +796,23 @@ import {
   signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+/* ตั้งค่าเพลง */
+
+const birthdayMusic = document.getElementById("birthday-music");
+
+birthdayMusic.volume = 0.5;
+
+// ลองเริ่มเล่นอัตโนมัติ
+// เบราว์เซอร์บางตัวอาจรอให้ผู้เข้าชมแตะหรือกดหน้าเว็บก่อน
+
+birthdayMusic.play().catch(error => {
+  console.log("Browser blocked autoplay:", error);
+});
+
 /* ตั้งค่า Firebase */
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCJdgHgCMPdyGGGmK3c0EMRhrs2FZgE52s",
+  apiKey: "AIzaSyCJdgHgCMPdyGGmK3c0EMRhrs2FZgE52s",
   authDomain: "birthdaytokanoon.firebaseapp.com",
   projectId: "birthdaytokanoon",
   storageBucket: "birthdaytokanoon.firebasestorage.app",
@@ -921,17 +821,11 @@ const firebaseConfig = {
   measurementId: "G-6ED93XSRVB"
 };
 
-/* เริ่มต้น Firebase */
-
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-/* บัญชีเจ้าของคลัง */
-
 const OWNER_EMAIL = "kanthongplengsri@gmail.com";
-
-/* ตั้งค่าการแบ่งหน้า */
 
 let allWishes = [];
 let currentPage = 1;
@@ -940,24 +834,14 @@ const wishesPerPage = 9;
 /* เปิด Popup */
 
 function openCard() {
-
-  document
-    .getElementById("card-page")
-    .classList.add("open");
-
+  document.getElementById("card-page").classList.add("open");
   document.body.style.overflow = "hidden";
 }
 
 window.openCard = openCard;
 
-/* ปิด Popup */
-
 function closeCard() {
-
-  document
-    .getElementById("card-page")
-    .classList.remove("open");
-
+  document.getElementById("card-page").classList.remove("open");
   document.body.style.overflow = "";
 }
 
@@ -967,10 +851,7 @@ window.closeCard = closeCard;
 
 function openSecret() {
 
-  document
-    .getElementById("secret-page")
-    .classList.add("open");
-
+  document.getElementById("secret-page").classList.add("open");
   document.body.style.overflow = "hidden";
 
   document.getElementById("secret-password").value = "";
@@ -983,14 +864,8 @@ function openSecret() {
 
 window.openSecret = openSecret;
 
-/* ปิดช่องรหัสลับ */
-
 function closeSecret() {
-
-  document
-    .getElementById("secret-page")
-    .classList.remove("open");
-
+  document.getElementById("secret-page").classList.remove("open");
   document.body.style.overflow = "";
 }
 
@@ -1003,15 +878,11 @@ function showPage(pageId) {
   closeCard();
   closeSecret();
 
-  document
-    .querySelectorAll(".page")
-    .forEach(page => {
-      page.classList.remove("active");
-    });
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
 
-  document
-    .getElementById(pageId)
-    .classList.add("active");
+  document.getElementById(pageId).classList.add("active");
 
   window.scrollTo({
     top: 0,
@@ -1023,35 +894,21 @@ window.showPage = showPage;
 
 /* คลิกพื้นหลัง Popup เพื่อปิด */
 
-document
-  .getElementById("card-page")
-  .addEventListener("click", function(event) {
+document.getElementById("card-page").addEventListener("click", function(event) {
+  if (event.target === this) closeCard();
+});
 
-    if (event.target === this) {
-      closeCard();
-    }
-
-  });
-
-document
-  .getElementById("secret-page")
-  .addEventListener("click", function(event) {
-
-    if (event.target === this) {
-      closeSecret();
-    }
-
-  });
+document.getElementById("secret-page").addEventListener("click", function(event) {
+  if (event.target === this) closeSecret();
+});
 
 /* กด Escape เพื่อปิด */
 
 document.addEventListener("keydown", function(event) {
-
   if (event.key === "Escape") {
     closeCard();
     closeSecret();
   }
-
 });
 
 /* ข้อความขอบคุณทั้ง 4 แบบ */
@@ -1068,8 +925,6 @@ const thankYouMessages = [
 
 ];
 
-/* สุ่มข้อความขอบคุณ */
-
 function getRandomThankYouMessage(sender) {
 
   const randomIndex = Math.floor(
@@ -1084,155 +939,130 @@ function getRandomThankYouMessage(sender) {
 
 let isSubmitting = false;
 
-document
-  .getElementById("wish-form")
-  .addEventListener("submit", async function(event) {
+document.getElementById("wish-form").addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    if (isSubmitting) return;
+  if (isSubmitting) return;
 
-    const sender = document
-      .getElementById("sender")
-      .value
-      .trim();
+  const sender = document.getElementById("sender").value.trim();
+  const wish = document.getElementById("wish").value.trim();
 
-    const wish = document
-      .getElementById("wish")
-      .value
-      .trim();
+  const sendButton = document.getElementById("send-button");
 
-    const sendButton = document.getElementById("send-button");
+  if (!sender || !wish) {
+    alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า 💖");
+    return;
+  }
 
-    if (!sender || !wish) {
-      alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า 💖");
-      return;
-    }
+  if (sender.length > 40 || wish.length > 1000) {
+    alert("ข้อความยาวเกินไปน้า 💖");
+    return;
+  }
 
-    if (sender.length > 40 || wish.length > 1000) {
-      alert("ข้อความยาวเกินไปน้า 💖");
-      return;
-    }
+  isSubmitting = true;
+  sendButton.disabled = true;
+  sendButton.textContent = "กำลังส่งคำอวยพร... 💖";
 
-    isSubmitting = true;
-    sendButton.disabled = true;
-    sendButton.textContent = "กำลังส่งคำอวยพร... 💖";
+  try {
 
-    try {
+    await addDoc(collection(db, "wishes"), {
+      sender: sender,
+      message: wish,
+      createdAt: serverTimestamp()
+    });
 
-      await addDoc(collection(db, "wishes"), {
-        sender: sender,
-        message: wish,
-        createdAt: serverTimestamp()
-      });
+    document.getElementById("thanks-message").textContent =
+      getRandomThankYouMessage(sender);
 
-      document
-        .getElementById("thanks-message")
-        .textContent = getRandomThankYouMessage(sender);
+    showPage("thanks");
 
-      showPage("thanks");
+    document.getElementById("wish-form").reset();
 
-      document.getElementById("wish-form").reset();
+  } catch (error) {
 
-    } catch (error) {
+    console.error("Firebase error:", error);
 
-      console.error("Firebase error:", error);
+    alert("ส่งคำอวยพรไม่สำเร็จงับ 😿\nลองใหม่อีกครั้งนะ");
 
-      alert(
-        "ส่งคำอวยพรไม่สำเร็จงับ 😿\nลองใหม่อีกครั้งนะ"
-      );
+  } finally {
 
-    } finally {
+    isSubmitting = false;
+    sendButton.disabled = false;
+    sendButton.textContent = "ส่งคำอวยพรมาเยย 💌";
 
-      isSubmitting = false;
-      sendButton.disabled = false;
-      sendButton.textContent = "ส่งคำอวยพรมาเยย 💌";
+  }
 
-    }
-
-  });
+});
 
 /* เข้าสู่คลังคำอวยพร */
 
 let isLoggingIn = false;
 
-document
-  .getElementById("secret-form")
-  .addEventListener("submit", async function(event) {
+document.getElementById("secret-form").addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    if (isLoggingIn) return;
+  if (isLoggingIn) return;
 
-    const password = document
-      .getElementById("secret-password")
-      .value;
+  const password = document.getElementById("secret-password").value;
 
-    const submitButton = document.getElementById("secret-submit");
-    const errorMessage = document.getElementById("secret-error");
+  const submitButton = document.getElementById("secret-submit");
+  const errorMessage = document.getElementById("secret-error");
 
-    if (!password) return;
+  if (!password) return;
 
-    isLoggingIn = true;
-    submitButton.disabled = true;
-    submitButton.textContent = "กำลังเปิดจดหมาย...";
-    errorMessage.textContent = "";
+  isLoggingIn = true;
+  submitButton.disabled = true;
+  submitButton.textContent = "กำลังเปิดจดหมาย...";
+  errorMessage.textContent = "";
 
-    try {
+  try {
 
-      await signInWithEmailAndPassword(
-        auth,
-        OWNER_EMAIL,
-        password
-      );
+    await signInWithEmailAndPassword(auth, OWNER_EMAIL, password);
 
-      closeSecret();
+    closeSecret();
 
-      document.getElementById("home").classList.remove("active");
-      document.getElementById("thanks").classList.remove("active");
+    document.getElementById("home").classList.remove("active");
+    document.getElementById("thanks").classList.remove("active");
+    document.getElementById("wish-library").classList.add("active");
 
-      document.getElementById("wish-library").classList.add("active");
+    window.scrollTo({ top: 0 });
 
-      window.scrollTo({
-        top: 0
-      });
+    await loadWishes();
 
-      await loadWishes();
+  } catch (error) {
 
-    } catch (error) {
+    console.error("Login error:", error);
 
-      console.error("Login error:", error);
+    if (
+      error.code === "auth/invalid-credential" ||
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/user-not-found"
+    ) {
 
-      if (
-        error.code === "auth/invalid-credential" ||
-        error.code === "auth/wrong-password" ||
-        error.code === "auth/user-not-found"
-      ) {
+      errorMessage.textContent = "รหัสไม่ถูกต้อง ลองอีกครั้งนะงับ 💖";
 
-        errorMessage.textContent =
-          "รหัสไม่ถูกต้อง ลองอีกครั้งนะงับ 💖";
+    } else if (error.code === "auth/too-many-requests") {
 
-      } else if (error.code === "auth/too-many-requests") {
+      errorMessage.textContent = "ลองผิดหลายครั้งเกินไป รอสักครู่นะงับ";
 
-        errorMessage.textContent =
-          "ลองผิดหลายครั้งเกินไป รอสักครู่นะงับ";
+    } else {
 
-      } else {
-
-        errorMessage.textContent =
-          "เข้าสู่ระบบไม่สำเร็จ ลองตรวจสอบการตั้งค่า Firebase";
-
-      }
-
-    } finally {
-
-      isLoggingIn = false;
-      submitButton.disabled = false;
-      submitButton.textContent = "เปิดจดหมาย 💖";
+      errorMessage.textContent =
+        "เข้าสู่ระบบไม่สำเร็จ ลองตรวจสอบการตั้งค่า Firebase";
 
     }
 
-  });
+  } finally {
+
+    isLoggingIn = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "เปิดจดหมาย 💖";
+
+  }
+
+});
 
 /* แปลงวันที่ */
 
@@ -1268,10 +1098,7 @@ async function loadWishes() {
 
   try {
 
-    if (
-      !auth.currentUser ||
-      auth.currentUser.email !== OWNER_EMAIL
-    ) {
+    if (!auth.currentUser || auth.currentUser.email !== OWNER_EMAIL) {
       throw new Error("ไม่มีสิทธิ์เข้าถึงคลังคำอวยพร");
     }
 
@@ -1324,9 +1151,7 @@ function renderWishes() {
     start + wishesPerPage
   );
 
-  const totalPages = Math.ceil(
-    allWishes.length / wishesPerPage
-  );
+  const totalPages = Math.ceil(allWishes.length / wishesPerPage);
 
   grid.innerHTML = "";
   pagination.innerHTML = "";
@@ -1357,8 +1182,7 @@ function renderWishes() {
 
     const sender = document.createElement("div");
     sender.className = "saved-sender";
-    sender.textContent =
-      "คำอวยพรจาก " + (data.sender || "ไม่ระบุชื่อ");
+    sender.textContent = "คำอวยพรจาก " + (data.sender || "ไม่ระบุชื่อ");
 
     const date = document.createElement("div");
     date.className = "saved-date";
@@ -1385,7 +1209,6 @@ function renderWishes() {
     previous.addEventListener("click", () => {
 
       currentPage--;
-
       renderWishes();
 
       window.scrollTo({
@@ -1396,8 +1219,7 @@ function renderWishes() {
     });
 
     const pageLabel = document.createElement("span");
-    pageLabel.textContent =
-      `${currentPage} / ${totalPages}`;
+    pageLabel.textContent = `${currentPage} / ${totalPages}`;
 
     const next = document.createElement("button");
     next.textContent = "ถัดไป ›";
@@ -1406,7 +1228,6 @@ function renderWishes() {
     next.addEventListener("click", () => {
 
       currentPage++;
-
       renderWishes();
 
       window.scrollTo({
@@ -1416,11 +1237,7 @@ function renderWishes() {
 
     });
 
-    pagination.append(
-      previous,
-      pageLabel,
-      next
-    );
+    pagination.append(previous, pageLabel, next);
 
   }
 
@@ -1434,13 +1251,8 @@ async function logoutLibrary() {
 
     await signOut(auth);
 
-    document
-      .getElementById("wish-library")
-      .classList.remove("active");
-
-    document
-      .getElementById("home")
-      .classList.add("active");
+    document.getElementById("wish-library").classList.remove("active");
+    document.getElementById("home").classList.add("active");
 
     allWishes = [];
     currentPage = 1;
@@ -1449,14 +1261,11 @@ async function logoutLibrary() {
     document.getElementById("wish-count").textContent = "";
     document.getElementById("pagination").innerHTML = "";
 
-    window.scrollTo({
-      top: 0
-    });
+    window.scrollTo({ top: 0 });
 
   } catch (error) {
 
     console.error("Logout error:", error);
-
     alert("ออกจากระบบไม่สำเร็จงับ");
 
   }
