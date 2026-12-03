@@ -381,12 +381,6 @@ button { cursor: pointer; }
   color: #80552f;
   overflow-wrap: anywhere;
 }
-.saved-date {
-  margin-top: 5px;
-  text-align: center;
-  color: #a17b4d;
-  font-size: 12px;
-}
 
 .pagination {
   display: flex;
@@ -467,6 +461,7 @@ button { cursor: pointer; }
   .thanks-box h1 { font-size: 23px; }
   .thanks-message { font-size: 16px; }
   #wish-library { padding: 20px 13px 35px; }
+
   .library-header h1 { font-size: 23px; }
 
   .wish-grid {
@@ -475,7 +470,6 @@ button { cursor: pointer; }
   }
   .saved-message { font-size: 10px; padding: 4px; }
   .saved-sender { font-size: 13px; }
-  .saved-date { font-size: 10px; }
   .pagination { gap: 8px; }
   .pagination button { padding: 9px 12px; font-size: 12px; }
   .pagination span { font-size: 13px; }
@@ -484,7 +478,6 @@ button { cursor: pointer; }
 @media (max-width: 350px) {
   .saved-message { font-size: 9px; padding: 3px; }
   .saved-sender { font-size: 11px; }
-  .saved-date { font-size: 9px; }
 }
 </style>
 </head>
@@ -795,18 +788,6 @@ document.getElementById("secret-form").addEventListener("submit", async event =>
   }
 });
 
-/* วันที่ */
-function formatDate(timestamp) {
-  if (!timestamp || typeof timestamp.toDate !== "function") {
-    return "ยังไม่มีข้อมูลวันที่";
-  }
-
-  return timestamp.toDate().toLocaleString("th-TH", {
-    dateStyle: "long",
-    timeStyle: "short"
-  });
-}
-
 /* โหลดข้อมูลจาก Firestore */
 async function loadWishes() {
   const grid = document.getElementById("wish-grid");
@@ -843,7 +824,7 @@ async function loadWishes() {
 }
 window.loadWishes = loadWishes;
 
-/* แสดงการ์ด 9 ใบต่อหน้า */
+/* แสดงการ์ด 9 ใบต่อหน้า — ไม่แสดงวันที่ในคลัง */
 function renderWishes() {
   const grid = document.getElementById("wish-grid");
   const pagination = document.getElementById("pagination");
@@ -880,12 +861,9 @@ function renderWishes() {
     sender.className = "saved-sender";
     sender.textContent = "คำอวยพรจาก " + (data.sender || "ไม่ระบุชื่อ");
 
-    const date = document.createElement("div");
-    date.className = "saved-date";
-    date.textContent = formatDate(data.createdAt);
-
+    // ไม่สร้างส่วนวันที่ในการ์ดคลัง
     card.appendChild(message);
-    wrapper.append(card, sender, date);
+    wrapper.append(card, sender);
     grid.appendChild(wrapper);
   });
 
