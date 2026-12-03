@@ -2,263 +2,437 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday To Kanoon 🐥</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4df">
+<title>Happy Birthday To Kanoon 🐥</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: "Tahoma", sans-serif;
-      background: #fff8e9;
-      color: #80552f;
-    }
+body {
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: #fff8e9;
+  color: #80552f;
+}
 
-    button, input, textarea {
-      font: inherit;
-    }
+button, input, textarea {
+  font: inherit;
+}
 
-    button {
-      cursor: pointer;
-    }
+button {
+  cursor: pointer;
+}
 
-    .page {
-      display: none;
-      min-height: 100vh;
-    }
+/* =========================
+   หน้าแรก
+========================= */
 
-    .page.active {
-      display: flex;
-    }
+.page {
+  display: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
 
-    /* หน้าแรก */
+.page.active {
+  display: flex;
+}
 
-    #home {
-      position: relative;
-      align-items: center;
-      justify-content: center;
-      background: #fff4d8;
-      overflow: hidden;
-    }
+#home {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff4df;
+}
 
-    .home-picture {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.home-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
-    .home-content {
-      position: relative;
-      z-index: 1;
-      margin-top: auto;
-      padding: 30px 20px 35px;
-      text-align: center;
-      width: 100%;
-      background: linear-gradient(
-        transparent,
-        rgba(255, 248, 233, 0.9)
-      );
-    }
+.home-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 65px 20px 35px;
+  text-align: center;
+  background: linear-gradient(
+    transparent,
+    rgba(255, 248, 233, 0.95)
+  );
+}
 
-    .home-content p {
-      font-size: 18px;
-      margin-bottom: 20px;
-    }
+.home-content p {
+  font-size: 17px;
+  margin-bottom: 22px;
+  color: #80552f;
+}
 
-    /* ปุ่ม */
+/* =========================
+   ปุ่มหลัก
+========================= */
 
-    .main-button {
-      border: 0;
-      border-radius: 50px;
-      padding: 15px 30px;
-      background: #f5bd4c;
-      color: #70451f;
-      font-weight: bold;
-      font-size: 17px;
-      box-shadow: 0 5px 0 #d89b36;
-      transition: transform 0.2s;
-    }
+.main-button {
+  border: none;
+  border-radius: 50px;
+  padding: 15px 30px;
+  background: #f5bd4c;
+  color: #70451f;
+  font-weight: bold;
+  font-size: 17px;
+  box-shadow: 0 5px 0 #d89b36;
+  transition: 0.2s;
+}
 
-    .main-button:hover {
-      transform: translateY(-3px);
-    }
+.main-button:hover {
+  transform: translateY(-3px);
+}
 
-    .main-button:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #d89b36;
-    }
+.main-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d89b36;
+}
 
-    /* หน้าการ์ด */
+/* =========================
+   Popup
+========================= */
 
-    #card-page {
-      flex-direction: column;
-      align-items: center;
-      padding: 30px 16px 50px;
-    }
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(80, 53, 28, 0.30);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
 
-    .page-title {
-      text-align: center;
-      font-size: 25px;
-      margin: 0 0 25px;
-    }
+.modal.open {
+  display: flex;
+}
 
-    .card {
-      position: relative;
-      width: min(100%, 430px);
-      aspect-ratio: 2 / 3;
-      background-image: url("card%20bd.png");
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      overflow: hidden;
-    }
+.popup-box {
+  position: relative;
+  width: min(100%, 620px);
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 20px 30px;
+  border: 2px solid #f5d58e;
+  border-radius: 28px;
+  background: #fffaf0;
+  box-shadow: 0 15px 50px #80552f44;
+  animation: popupIn 0.3s ease;
+}
 
-    .wish-input {
-      position: absolute;
-      left: 12%;
-      top: 29%;
-      width: 76%;
-      height: 47%;
-      border: 0;
-      outline: none;
-      resize: none;
-      background: transparent;
-      color: #80552f;
-      font-size: 17px;
-      line-height: 1.7;
-      text-align: center;
-      padding: 10px;
-    }
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
-    .wish-input::placeholder {
-      color: #b79b7d;
-    }
+.close-popup {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  margin: -8px -8px 0 0;
+  border: none;
+  border-radius: 50%;
+  background: #fff0ce;
+  color: #80552f;
+  font-size: 26px;
+}
 
-    .name-section {
-      width: min(100%, 430px);
-      margin-top: 22px;
-    }
+.close-popup:hover {
+  background: #ffe4a5;
+}
 
-    .name-section label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
+.popup-title {
+  clear: both;
+  text-align: center;
+  font-size: 27px;
+  margin: 12px 0 22px;
+}
 
-    .name-input {
-      width: 100%;
-      border: 2px solid #f0d5a0;
-      border-radius: 15px;
-      padding: 14px 16px;
-      background: #fffdf7;
-      outline: none;
-      color: #80552f;
-    }
+/* =========================
+   การ์ดอวยพร
+========================= */
 
-    .name-input:focus {
-      border-color: #e8b64c;
-    }
+#wish-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
-    .send-button {
-      margin-top: 22px;
-      width: min(100%, 430px);
-    }
+.card {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  background-image: url("card%20bd.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
 
-    .back-button {
-      margin-top: 25px;
-      border: 0;
-      background: transparent;
-      color: #a17b4d;
-      text-decoration: underline;
-    }
+.wish-input {
+  position: absolute;
+  left: 12%;
+  top: 29%;
+  width: 76%;
+  height: 47%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: #80552f;
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+  padding: 12px;
+}
 
-    /* หน้าขอบคุณ */
+.wish-input::placeholder {
+  color: #b79b7d;
+}
 
-    #thanks {
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      background:
-        radial-gradient(circle at top, #fff0bd, transparent 60%),
-        #fff8e9;
-    }
+.name-section {
+  width: min(100%, 480px);
+  margin-top: 20px;
+}
 
-    .thanks-box {
-      width: min(100%, 480px);
-      padding: 40px 25px;
-      border: 3px solid #f5d58e;
-      border-radius: 30px;
-      background: #fffdf7;
-      box-shadow: 0 10px 30px #e8c77b55;
-    }
+.name-section label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
 
-    .chick {
-      font-size: 70px;
-      margin-bottom: 10px;
-    }
+.name-input {
+  width: 100%;
+  border: 2px solid #f0d5a0;
+  border-radius: 15px;
+  padding: 15px;
+  background: #fffdf7;
+  outline: none;
+  color: #80552f;
+}
 
-    .thanks-box h1 {
-      font-size: 27px;
-      margin: 10px 0 20px;
-    }
+.name-input:focus {
+  border-color: #e8b64c;
+}
 
-    .thanks-message {
-      font-size: 18px;
-      line-height: 1.9;
-    }
+.send-button {
+  width: min(100%, 480px);
+  margin-top: 22px;
+}
 
-    @media (max-width: 600px) {
-      .home-picture {
-        object-position: center;
-      }
+.back-button {
+  display: block;
+  margin: 20px auto 0;
+  border: none;
+  background: transparent;
+  color: #a17b4d;
+  text-decoration: underline;
+  padding: 10px;
+}
 
-      .home-content p {
-        font-size: 16px;
-      }
+/* =========================
+   หน้าขอบคุณ
+========================= */
 
-      .wish-input {
-        font-size: 14px;
-      }
+#thanks {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #fff0bd, transparent 60%),
+    #fff8e9;
+}
 
-      .page-title {
-        font-size: 22px;
-      }
-    }
-  </style>
+.thanks-box {
+  width: min(100%, 480px);
+  padding: 40px 25px;
+  border: 3px solid #f5d58e;
+  border-radius: 30px;
+  background: #fffdf7;
+  box-shadow: 0 10px 30px #e8c77b55;
+}
+
+.chick {
+  font-size: 75px;
+  margin-bottom: 10px;
+}
+
+.thanks-box h1 {
+  font-size: 27px;
+  margin: 10px 0 20px;
+}
+
+.thanks-message {
+  font-size: 18px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   มือถือ
+========================= */
+
+@media (max-width: 600px) {
+
+  .home-picture {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .home-content {
+    padding: 55px 15px 28px;
+  }
+
+  .home-content p {
+    font-size: 15px;
+  }
+
+  .main-button {
+    font-size: 15px;
+    padding: 14px 24px;
+  }
+
+  .modal {
+    padding: 8px;
+  }
+
+  .popup-box {
+    width: 100%;
+    max-height: 96vh;
+    max-height: 96dvh;
+    padding: 17px 12px 24px;
+    border-radius: 22px;
+  }
+
+  .popup-title {
+    font-size: 22px;
+    margin: 8px 0 17px;
+  }
+
+  .card {
+    width: min(100%, 430px);
+  }
+
+  .wish-input {
+    font-size: 15px;
+    padding: 8px;
+  }
+
+  .name-section {
+    margin-top: 16px;
+  }
+
+  .name-section label {
+    font-size: 16px;
+  }
+
+  .name-input {
+    padding: 13px;
+    font-size: 16px;
+  }
+
+  .send-button {
+    margin-top: 18px;
+  }
+
+  .thanks-box {
+    padding: 30px 20px;
+  }
+
+  .thanks-box h1 {
+    font-size: 23px;
+  }
+
+  .thanks-message {
+    font-size: 16px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- หน้าแรก -->
-  <section id="home" class="page active">
-    <img
-      class="home-picture"
-      src="bg%20bd.png"
-      alt="Happy Birthday To Kanoon"
+<!-- =========================
+     หน้าแรก
+========================= -->
+
+<section id="home" class="page active">
+
+  <img
+    class="home-picture"
+    src="bg%20bd.png"
+    alt="Happy Birthday To Kanoon"
+  >
+
+  <div class="home-content">
+
+    <p>มีคำอวยพรน่ารัก ๆ อยากฝากถึงขนุนไหม?</p>
+
+    <button
+      class="main-button"
+      onclick="openCard()"
     >
+      มาอวยพรขนุนกันเถอะ 🐥
+    </button>
 
-    <div class="home-content">
-      <p>มีคำอวยพรน่ารัก ๆ อยากฝากถึงขนุนไหม?</p>
+  </div>
 
-      <button class="main-button" onclick="openCard()">
-        มาอวยพรขนุนกันเถอะ 🐥
-      </button>
-    </div>
-  </section>
+</section>
 
-  <!-- หน้าการ์ด -->
-  <section id="card-page" class="page">
-    <h1 class="page-title">คำอวยพรถึงขนุน 💛</h1>
+
+<!-- =========================
+     Popup การ์ดอวยพร
+========================= -->
+
+<section id="card-page" class="modal">
+
+  <div class="popup-box">
+
+    <button
+      class="close-popup"
+      onclick="closeCard()"
+      aria-label="ปิด"
+    >
+      ×
+    </button>
+
+    <h1 class="popup-title">
+      คำอวยพรถึงขนุน 💛
+    </h1>
 
     <form id="wish-form">
+
       <div class="card">
+
         <textarea
           id="wish"
           class="wish-input"
@@ -266,10 +440,14 @@
           maxlength="1000"
           required
         ></textarea>
+
       </div>
 
       <div class="name-section">
-        <label for="sender">คำอวยพรจาก</label>
+
+        <label for="sender">
+          คำอวยพรจาก
+        </label>
 
         <input
           id="sender"
@@ -279,80 +457,161 @@
           maxlength="50"
           required
         >
+
       </div>
 
-      <button class="main-button send-button" type="submit">
+      <button
+        class="main-button send-button"
+        type="submit"
+      >
         ส่งคำอวยพรมาเยย 💌
       </button>
+
     </form>
 
-    <button class="back-button" onclick="showPage('home')">
+    <button
+      class="back-button"
+      onclick="closeCard()"
+    >
       กลับหน้าแรก
     </button>
-  </section>
 
-  <!-- หน้าขอบคุณ -->
-  <section id="thanks" class="page">
-    <div class="thanks-box">
-      <div class="chick">🐥</div>
+  </div>
 
-      <h1>ขอบคุณที่อวยพรขนุนน้า 💛</h1>
+</section>
 
-      <p id="thanks-message" class="thanks-message"></p>
 
-      <button
-        class="main-button"
-        onclick="showPage('home')"
-      >
-        กลับสู่งานวันเกิด
-      </button>
-    </div>
-  </section>
+<!-- =========================
+     หน้าขอบคุณ
+========================= -->
 
-  <script>
-    function showPage(pageId) {
-      document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-      });
+<section id="thanks" class="page">
 
-      document.getElementById(pageId).classList.add("active");
+  <div class="thanks-box">
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+    <div class="chick">🐥</div>
+
+    <h1>ขอบคุณที่อวยพรขนุนน้า 💛</h1>
+
+    <p
+      id="thanks-message"
+      class="thanks-message"
+    ></p>
+
+    <button
+      class="main-button"
+      onclick="showPage('home')"
+    >
+      กลับสู่งานวันเกิด
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     JavaScript
+========================= -->
+
+<script>
+
+// เปิด Popup
+function openCard() {
+  document
+    .getElementById("card-page")
+    .classList.add("open");
+
+  document.body.style.overflow = "hidden";
+}
+
+// ปิด Popup
+function closeCard() {
+  document
+    .getElementById("card-page")
+    .classList.remove("open");
+
+  document.body.style.overflow = "";
+}
+
+// เปลี่ยนหน้า
+function showPage(pageId) {
+
+  closeCard();
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page => {
+      page.classList.remove("active");
+    });
+
+  document
+    .getElementById(pageId)
+    .classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// คลิกพื้นหลัง Popup เพื่อปิด
+document
+  .getElementById("card-page")
+  .addEventListener("click", function(event) {
+
+    if (event.target === this) {
+      closeCard();
     }
 
-    function openCard() {
-      showPage("card-page");
+  });
+
+// กด Escape เพื่อปิด Popup
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+    closeCard();
+  }
+
+});
+
+// ส่งคำอวยพร
+document
+  .getElementById("wish-form")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const sender = document
+      .getElementById("sender")
+      .value
+      .trim();
+
+    const wish = document
+      .getElementById("wish")
+      .value
+      .trim();
+
+    if (!sender || !wish) {
+      alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า");
+      return;
     }
 
+    // แสดงชื่อผู้ส่งในข้อความขอบคุณ
     document
-      .getElementById("wish-form")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
+      .getElementById("thanks-message")
+      .textContent =
+      `ขนุนขอให้ ${sender} ได้รับพรกลับไปด้วยหละ ขอให้มีความสุขงับ 🐥`;
 
-        const sender = document
-          .getElementById("sender")
-          .value
-          .trim();
+    // ไปหน้าขอบคุณ
+    showPage("thanks");
 
-        const wish = document
-          .getElementById("wish")
-          .value
-          .trim();
+    // ล้างแบบฟอร์ม
+    document.getElementById("wish-form").reset();
 
-        if (!sender || !wish) {
-          alert("เขียนคำอวยพรและใส่ชื่อก่อนน้า");
-          return;
-        }
+  });
 
-        document.getElementById("thanks-message").textContent =
-          `ขนุนขอให้ ${sender} ได้รับพรกลับไปด้วยหละ ขอให้มีความสุขงับ 🐥`;
-
-        showPage("thanks");
-      });
-  </script>
+</script>
 
 </body>
 </html>
