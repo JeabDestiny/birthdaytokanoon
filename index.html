@@ -55,6 +55,8 @@ button {
   background: #fff4df;
 }
 
+/* ภาพพื้นหลังหลัก */
+
 .home-picture {
   position: absolute;
   inset: 0;
@@ -62,7 +64,10 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center center;
+  z-index: 1;
 }
+
+/* เนื้อหาด้านล่าง */
 
 .home-content {
   position: absolute;
@@ -75,7 +80,7 @@ button {
     transparent,
     rgba(255, 248, 233, 0.95)
   );
-  z-index: 1;
+  z-index: 2;
 }
 
 .home-content p {
@@ -314,17 +319,43 @@ button {
 
 @media (max-width: 600px) {
 
+  /* พื้นที่เต็มหน้าจอมือถือ */
+
   #home {
     min-height: 100vh;
     min-height: 100dvh;
     background: #fff4df;
+    isolation: isolate;
   }
 
+  /* ภาพชั้นหลังแบบเบลอ
+     เติมพื้นที่ว่างให้เต็มหน้าจอ */
+
+  #home::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background-image: url("bg%20bd.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    filter: blur(18px);
+    transform: scale(1.05);
+    opacity: 0.65;
+    z-index: 0;
+  }
+
+  /* ภาพชั้นหน้าต้นฉบับ
+     แสดงครบทั้งภาพ ไม่ตัดส่วนใดออก */
+
   .home-picture {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: center center;
+    z-index: 1;
   }
 
   .home-content {
@@ -616,7 +647,7 @@ document
       return;
     }
 
-    // แสดงชื่อผู้ส่งในข้อความขอบคุณ
+    // แสดงข้อความขอบคุณ
     document
       .getElementById("thanks-message")
       .textContent =
