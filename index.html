@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -356,6 +355,7 @@ button { cursor: pointer; }
   overflow: hidden;
 }
 
+/* ข้อความในคลัง — เลื่อนอ่านได้ภายในการ์ด */
 .saved-message {
   position: absolute;
   left: 12%;
@@ -363,7 +363,13 @@ button { cursor: pointer; }
   width: 76%;
   height: 47%;
   display: block;
-  overflow: hidden;
+
+  /* แก้จาก hidden เป็น auto เพื่อให้เลื่อนอ่านข้อความยาวได้ */
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-align: center;
@@ -600,7 +606,7 @@ birthdayMusic.play().catch(error => {
 /* Firebase configuration
    ใช้ Firestore อย่างเดียว ไม่ใช้ Firebase Authentication */
 const firebaseConfig = {
-  apiKey: "AIzaSyCJdgHgCMPdyGGGmK3c0EMRhrs2FZgE52s",
+  apiKey: "AIzaSyCJdgHgCMPdyGGmK3c0EMRhrs2FZgE52s",
   authDomain: "birthdaytokanoon.firebaseapp.com",
   projectId: "birthdaytokanoon",
   storageBucket: "birthdaytokanoon.firebasestorage.app",
