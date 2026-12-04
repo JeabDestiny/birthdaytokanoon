@@ -496,7 +496,10 @@ button { cursor: pointer; }
 
 <!-- หน้าแรก -->
 <section id="home" class="page active">
-  <img class="home-picture" src="bg%20bd.png" alt="Happy Birthday To Kanoon">
+  <picture>
+    <source media="(max-width: 600px)" srcset="phone%20bg%20bd.png">
+    <img class="home-picture" src="bg%20bd.png" alt="Happy Birthday To Kanoon">
+  </picture>
 
   <div class="home-content">
     <p>
