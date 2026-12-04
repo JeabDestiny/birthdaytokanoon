@@ -208,7 +208,6 @@ button { cursor: pointer; }
   margin-bottom: 10px;
   font-size: 18px;
 }
-
 .name-input {
   width: 100%;
   border: 2px solid #f0d5a0;
@@ -255,7 +254,6 @@ button { cursor: pointer; }
 
 .chick { font-size: 75px; margin-bottom: 10px; }
 .thanks-box h1 { font-size: 27px; margin: 10px 0 20px; }
-
 .thanks-message {
   font-size: 18px;
   line-height: 1.9;
@@ -273,7 +271,6 @@ button { cursor: pointer; }
   line-height: 1.7;
   color: #a17b4d;
 }
-
 .secret-input {
   width: 100%;
   margin-top: 15px;
@@ -313,7 +310,6 @@ button { cursor: pointer; }
 }
 .library-header h1 { font-size: 28px; margin: 10px 0; }
 .library-count { color: #a17b4d; font-size: 15px; }
-
 .library-actions {
   display: flex;
   justify-content: center;
@@ -363,13 +359,10 @@ button { cursor: pointer; }
   width: 76%;
   height: 47%;
   display: block;
-
-  /* แก้จาก hidden เป็น auto เพื่อให้เลื่อนอ่านข้อความยาวได้ */
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-align: center;
@@ -412,7 +405,6 @@ button { cursor: pointer; }
   font-weight: bold;
   white-space: nowrap;
 }
-
 .library-empty {
   grid-column: 1 / -1;
   padding: 50px 15px;
@@ -434,16 +426,17 @@ button { cursor: pointer; }
     min-height: 100dvh;
     background: #fff4df;
   }
+
   .home-picture {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
-    transform: scale(.8);
+    transform: none;
   }
+
   .home-content { padding: 55px 15px 28px; }
   .home-content p { font-size: 15px; }
-
   .main-button {
     font-size: 15px;
     padding: 14px 24px;
@@ -467,7 +460,6 @@ button { cursor: pointer; }
   .thanks-box h1 { font-size: 23px; }
   .thanks-message { font-size: 16px; }
   #wish-library { padding: 20px 13px 35px; }
-
   .library-header h1 { font-size: 23px; }
 
   .wish-grid {
@@ -489,7 +481,6 @@ button { cursor: pointer; }
 </head>
 
 <body>
-
 <audio id="birthday-music" autoplay loop preload="auto">
   <source src="birthday-music.mp3" type="audio/mpeg">
 </audio>
@@ -500,7 +491,6 @@ button { cursor: pointer; }
     <source media="(max-width: 600px)" srcset="phone%20bg%20bd.png">
     <img class="home-picture" src="bg%20bd.png" alt="Happy Birthday To Kanoon">
   </picture>
-
   <div class="home-content">
     <p>
       มีคำอวยพรน่ารัก ๆ อยากฝากถึงขนุนไหม?
@@ -520,7 +510,6 @@ button { cursor: pointer; }
       <div class="card">
         <textarea id="wish" class="wish-input" placeholder="เขียนบางอย่างที่น่ารักสิ" maxlength="1000" required></textarea>
       </div>
-
       <div class="name-section">
         <label for="sender">คำอวยพรจาก</label>
         <input id="sender" class="name-input" type="text" placeholder="ใส่ชื่อคนน่ารัก" maxlength="40" required>
@@ -540,7 +529,6 @@ button { cursor: pointer; }
     <div class="secret-icon">💌</div>
     <h1 class="popup-title">จดหมายลับของขนุน</h1>
     <p class="secret-description">มีบางอย่างซ่อนอยู่ในนี้นะงับ 💖<br>ใส่รหัสเพื่อเปิดดูคำอวยพรทั้งหมด</p>
-
     <form id="secret-form">
       <input id="secret-password" class="secret-input" type="password" placeholder="ใส่รหัสลับ" autocomplete="off" required>
       <p id="secret-error" class="secret-error"></p>
@@ -571,7 +559,6 @@ button { cursor: pointer; }
       <button class="library-button" onclick="logoutLibrary()">ออกจากคลังคำอวยพร</button>
     </div>
   </header>
-
   <div id="wish-grid" class="wish-grid">
     <div class="library-status">กำลังโหลดคำอวยพรน่ารัก ๆ 💖</div>
   </div>
@@ -647,7 +634,6 @@ function openSecret() {
   document.body.style.overflow = "hidden";
   document.getElementById("secret-password").value = "";
   document.getElementById("secret-error").textContent = "";
-
   setTimeout(() => document.getElementById("secret-password").focus(), 100);
 }
 window.openSecret = openSecret;
@@ -665,7 +651,6 @@ function showPage(pageId) {
 
   document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
   document.getElementById(pageId).classList.add("active");
-
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 window.showPage = showPage;
@@ -727,7 +712,6 @@ document.getElementById("wish-form").addEventListener("submit", async event => {
 
     document.getElementById("thanks-message").textContent =
       getRandomThankYouMessage(sender);
-
     document.getElementById("wish-form").reset();
     showPage("thanks");
   } catch (error) {
@@ -753,6 +737,7 @@ function getFriendlyFirebaseError(error) {
   if (code.includes("network-request-failed")) {
     return "เชื่อมต่ออินเทอร์เน็ตไม่ได้ ลองใหม่อีกครั้งนะ";
   }
+
   return error?.message || "ลองใหม่อีกครั้งนะงับ";
 }
 
@@ -783,7 +768,6 @@ document.getElementById("secret-form").addEventListener("submit", async event =>
 
   try {
     closeSecret();
-
     document.getElementById("home").classList.remove("active");
     document.getElementById("thanks").classList.remove("active");
     document.getElementById("wish-library").classList.add("active");
@@ -822,7 +806,6 @@ async function loadWishes() {
   } catch (error) {
     console.error("Load wishes error:", error);
     count.textContent = "โหลดข้อมูลไม่สำเร็จ";
-
     grid.innerHTML = `
       <div class="library-empty">
         ไม่สามารถโหลดคำอวยพรได้งับ 😿<br>
@@ -837,7 +820,6 @@ window.loadWishes = loadWishes;
 function renderWishes() {
   const grid = document.getElementById("wish-grid");
   const pagination = document.getElementById("pagination");
-
   const start = (currentPage - 1) * wishesPerPage;
   const pageWishes = allWishes.slice(start, start + wishesPerPage);
   const totalPages = Math.ceil(allWishes.length / wishesPerPage);
